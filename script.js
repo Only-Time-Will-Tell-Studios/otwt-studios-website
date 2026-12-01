@@ -79,7 +79,18 @@ function populateStaticContent() {
     siteData.games.forEach((game, index) => {
         const panel = document.getElementById(`panel-${index + 1}`);
         if (panel) {
-            panel.style.backgroundImage = `url('${game.bg_image}')`;
+			if (game.bg_image.endsWith('.mp4')) {
+				const video = document.createElement('video');
+				video.src = game.bg_image;
+				video.autoplay = true;
+				video.loop = true;
+				video.muted = true;
+				video.playsInline = true;
+				video.className = 'game-hero-bg-video';
+				panel.appendChild(video);
+			} else {
+				panel.style.backgroundImage = `url('${game.bg_image}')`;
+			}
             // Store the link as a data attribute for the click handler logic
             panel.dataset.link = game.link;
             const logoImg = panel.querySelector('.game-logo');
@@ -97,6 +108,7 @@ function populateStaticContent() {
         siteData.team_members.forEach(member => {
             const card = document.createElement('div');
             card.className = 'member-card';
+			card.id = `${member.img_key}-card`;
             const imgSrc = siteData.images.team[member.img_key];
             
             card.innerHTML = `
@@ -146,9 +158,38 @@ function populateStaticContent() {
         const cleanFilename = filename.endsWith('.html') ? filename.replace(".html", "") : filename;
         const game = siteData.games.find(g => g.id === cleanFilename);
         if (game) {
-            heroBg.style.backgroundImage = `url('${game.bg_image}')`;
-            const titleEl = document.querySelector('.game-title-wrapper h1');
-            if(titleEl) titleEl.innerText = game.title;
+			if (game.bg_image.endsWith('.mp4')) {
+				const video = document.createElement('video');
+				video.src = game.bg_image;
+				video.autoplay = true;
+				video.loop = true;
+				video.muted = true;
+				video.playsInline = true;
+				video.className = 'game-hero-bg-video';
+				const gameHeader = document.querySelector('.game-header');
+				gameHeader.appendChild(video);
+				heroBg.style.backgroundImage = 'none'; // Remove any background image if video is present
+			} else {
+				heroBg.style.backgroundImage = `url('${game.bg_image}')`;
+			}
+			// if the game has a logo, set it in the hero section and remove the title text
+			if (game.logo_image) {
+				// remove the title text
+				const titleTextEl = document.querySelector('.game-title-wrapper h1');
+				if (titleTextEl) titleTextEl.style.display = 'none';
+				// add the logo image
+				const logoImg = document.createElement('img');
+				logoImg.src = game.logo_image;
+				logoImg.alt = game.title;
+				const titleWrapper = document.querySelector('.game-title-wrapper');
+				if (titleWrapper) titleWrapper.insertBefore(logoImg, titleWrapper.firstChild);
+				const br = document.createElement('br');
+				if (titleWrapper) titleWrapper.insertBefore(br, titleWrapper.firstChild.nextSibling);
+			}
+			else {
+				const titleEl = document.querySelector('.game-title-wrapper h1');
+				if(titleEl) titleEl.innerText = game.title;
+			}
         }
         // Highlight this game's navbar link
         const dropdownContent = document.querySelector(".dropdown-content");

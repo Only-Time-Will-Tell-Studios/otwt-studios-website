@@ -219,6 +219,8 @@ body.no-anim .panel-content, body.no-anim .game-logo { transition: all 0.4s ease
 .member-info { padding: 1.5rem; text-align: center; }
 .member-info h3 { font-family: var(--font-head); margin-bottom: 0.5rem; color: #fff; }
 .member-info p { color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+#rohan-card img { height: 200px; transform: scale(1.5); object-position: 0px -50px;} /* Adjust Rohan's image position */
+#rohan-card .member-info { margin-top: 50px; } /* Adjust Rohan's info padding */
 
 /* --- CONTACT FORM --- */
 .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
@@ -231,7 +233,8 @@ body.no-anim .panel-content, body.no-anim .game-logo { transition: all 0.4s ease
 .game-header { height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: var(--header-height); }
 #integreat-header.game-header { height: 50vh; }
 .game-hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; filter: brightness(0.5); z-index: -1; }
-.game-title-wrapper { vertical-align: middle; text-align: center; width: 90%; }
+.game-hero-bg-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.game-title-wrapper { vertical-align: middle; text-align: center; width: 90%; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75)); }
 .genre-tag { border: 1px solid var(--accent); color: var(--accent); padding: 0.5rem 1rem; text-transform: uppercase; } 
 .game-info { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: -50px; position: relative; z-index: 2; background: var(--bg-color); padding: 3rem; border-top: 2px solid var(--accent); }
 .media-placeholder { width: 100%; height: 200px; background: #222; display: flex; align-items: center; justify-content: center; border: 1px dashed #444; }
