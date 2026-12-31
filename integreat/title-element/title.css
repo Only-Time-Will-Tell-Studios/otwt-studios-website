@@ -1,0 +1,56 @@
+/* The bopping "Integreat!" title. Everything is sized in em, so `font-size` on .integreat-title scales the whole thing.
+   Needs the Press Start 2P font (see index.html). */
+.integreat-title {
+  --ig-ink: #120d1e;
+  --ig-gold: #ffd23f;
+  --ig-red: #ff4c5b;
+  --ig-blue: #4aa8ff;
+  display: flex;
+  justify-content: center;
+  gap: 0.025em;
+  margin: 0;
+  /* room for the hop above and the drop shadow below */
+  padding: 0.2em 0.1em 0.17em;
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(24px, 7.5vw, 82px);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.integreat-title span {
+  display: inline-block;
+  color: var(--ig-gold);
+  --ig-shade: #c4861a;
+  text-shadow:
+    0 0.073em 0 var(--ig-shade),
+    0 0.146em 0 var(--ig-ink),
+    0.073em 0.073em 0 var(--ig-ink),
+    -0.049em 0 0 var(--ig-ink),
+    0.049em 0 0 var(--ig-ink),
+    0 -0.049em 0 var(--ig-ink);
+  animation: integreat-bop 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 110ms);
+}
+.integreat-title span:nth-child(3n + 1) {
+  color: var(--ig-red);
+  --ig-shade: #a3202f;
+}
+.integreat-title span:nth-child(3n + 2) {
+  color: var(--ig-blue);
+  --ig-shade: #1f5a9a;
+}
+@keyframes integreat-bop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-0.17em) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .integreat-title span {
+    animation: none;
+  }
+}

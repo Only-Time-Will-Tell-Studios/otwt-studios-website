@@ -186,6 +186,9 @@ function populateStaticContent() {
 				const br = document.createElement('br');
 				if (titleWrapper) titleWrapper.insertBefore(br, titleWrapper.firstChild.nextSibling);
 			}
+			if (game.id === 'integreat') {
+				// Do nothing, the title is handled by the bopping letters script
+			}
 			else {
 				const titleEl = document.querySelector('.game-title-wrapper h1');
 				if(titleEl) titleEl.innerText = game.title;

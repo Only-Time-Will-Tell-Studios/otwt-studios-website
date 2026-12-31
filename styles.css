@@ -159,14 +159,20 @@ body.no-anim .panel-content, body.no-anim .game-logo { transition: all 0.4s ease
     .game-panel:hover { flex: 2.5; filter: brightness(1.1); }
     .hero-container:hover .game-panel:not(:hover) { filter: grayscale(0.8) brightness(0.6); }
     .game-panel:hover .game-logo { opacity: 1; transform: scale(1); }
+	.game-panel:hover .integreat-hero-title { opacity: 1; transform: scale(1); }
 }
 
 .panel-content { z-index: 2; width: 100%; text-align: center; display: flex; justify-content: center; align-items: center; }
 .game-logo {
     max-width: 300px; width: 80%; height: auto; opacity: 0; transform: scale(0.8);
     transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.6));
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
 }
+.integreat-hero-title {
+    max-width: 300px; width: 80%; height: auto; opacity: 0; transform: scale(0.8);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.integreat-hero-title.integreat-title { font-size: clamp(16px, 4vw, 48px); }
 #panel-2 .game-logo { max-width: 500px; width: 100%; }
 
 .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); z-index: 1; }
@@ -234,8 +240,8 @@ body.no-anim .panel-content, body.no-anim .game-logo { transition: all 0.4s ease
 #integreat-header.game-header { height: 50vh; }
 .game-hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; filter: brightness(0.5); z-index: -1; }
 .game-hero-bg-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.game-header .game-hero-bg-video { filter: brightness(0.5); }
 .game-title-wrapper { vertical-align: middle; text-align: center; width: 90%; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75)); }
-.genre-tag { border: 1px solid var(--accent); color: var(--accent); padding: 0.5rem 1rem; text-transform: uppercase; } 
 .game-info { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: -50px; position: relative; z-index: 2; background: var(--bg-color); padding: 3rem; border-top: 2px solid var(--accent); }
 .media-placeholder { width: 100%; height: 200px; background: #222; display: flex; align-items: center; justify-content: center; border: 1px dashed #444; }
 .launch-game-btn { display: flex; gap: 0.75rem; }
