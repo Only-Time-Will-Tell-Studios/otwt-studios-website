@@ -101,7 +101,34 @@ function populateStaticContent() {
         }
     });
 
-    // 4. Team Members
+	// 4. Scrolling Banner (About Page)
+	const scrollingBannerInner = document.querySelector('.scrolling-banner-inner');
+	if (scrollingBannerInner) {
+		scrollingBannerInner.innerHTML = '';
+		siteData.games.forEach(game => {
+			const mediaWrapper = document.createElement('div');
+			mediaWrapper.className = 'scrolling-banner-item';
+			if (game.bg_image.endsWith('.mp4')) {
+				const video = document.createElement('video');
+				video.src = game.bg_image;
+				video.autoplay = true;
+				video.loop = true;
+				video.muted = true;
+				video.playsInline = true;
+				video.className = 'scrolling-banner-video';
+				mediaWrapper.appendChild(video);
+			} else {
+				const img = document.createElement('img');
+				img.src = game.bg_image;
+				img.alt = game.title;
+				img.className = 'scrolling-banner-image';
+				mediaWrapper.appendChild(img);
+			}
+			scrollingBannerInner.appendChild(mediaWrapper);
+		});
+	}
+
+    // 5. Team Members
     const teamGrid = document.querySelector('.team-grid');
     if (teamGrid) {
         teamGrid.innerHTML = ''; 
@@ -122,7 +149,7 @@ function populateStaticContent() {
         });
     }
 
-    // 5. Contact/Footer Email
+    // 6. Contact/Footer Email
     const contactEmail = document.querySelector('div.contact-wrapper p.email');
     if(contactEmail) contactEmail.innerText = `${siteData.company.email_press}`;
     const footerEmail = document.querySelector('footer p.email');
@@ -133,7 +160,7 @@ function populateStaticContent() {
         copyright.innerText = `© ${siteData.company.copyright_year} ${siteData.company.name}.`;
     }
 
-    // 6. Socials Links
+    // 7. Socials Links
     if (siteData.links && siteData.links.socials) {
         const discordLinks = document.querySelectorAll('a.discord_link');
         discordLinks.forEach(link => link.href = siteData.links.socials.discord);
@@ -145,7 +172,7 @@ function populateStaticContent() {
         instagramLinks.forEach(link => link.href = siteData.links.socials.instagram);
     }
     
-    // 7. Game Page Specifics
+    // 8. Game Page Specifics
     const heroBg = document.querySelector('.game-hero-bg');
     if (heroBg) {
         const path = window.location.pathname;
@@ -201,7 +228,7 @@ function populateStaticContent() {
         dropdownItem.classList.toggle('active');
     }
 
-    // 8. Change Tab Icon based on dark/light mode
+    // 9. Change Tab Icon based on dark/light mode
     const favicon = document.getElementById('favicon');
     if (favicon) {
         const darkIcon = siteData.images.icons.favicon_dark;
