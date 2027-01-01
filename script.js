@@ -104,7 +104,8 @@ function populateStaticContent() {
 	// 4. Scrolling Banner (About Page)
 	const scrollingBannerInner = document.querySelector('.scrolling-banner-inner');
 	if (scrollingBannerInner) {
-		scrollingBannerInner.innerHTML = '';
+		const mediaSet = document.createElement('div');
+		mediaSet.className = 'scrolling-banner-set';
 		siteData.games.forEach(game => {
 			const mediaWrapper = document.createElement('div');
 			mediaWrapper.className = 'scrolling-banner-item';
@@ -124,7 +125,14 @@ function populateStaticContent() {
 				img.className = 'scrolling-banner-image';
 				mediaWrapper.appendChild(img);
 			}
-			scrollingBannerInner.appendChild(mediaWrapper);
+			mediaSet.appendChild(mediaWrapper);
+		});
+		scrollingBannerInner.replaceChildren(mediaSet, mediaSet.cloneNode(true));
+		scrollingBannerInner.querySelectorAll('video').forEach(video => {
+			video.autoplay = true;
+			video.loop = true;
+			video.muted = true;
+			video.playsInline = true;
 		});
 	}
 
@@ -435,7 +443,7 @@ function initVerticalCarousel() {
         if(heroContainer) {
             heroContainer.style.marginTop = getComputedStyle(document.documentElement).getPropertyValue('--header-height');
             heroContainer.style.paddingTop = '0';
-            heroContainer.style.height = 'calc(100svh - var(--header-height)';
+            heroContainer.style.height = 'calc(100svh - var(--header-height))';
         }
 
         const total = panels.length;
